@@ -4,6 +4,7 @@ import ErrorPage from "./pages/ErrorPage/ErrorPage";
 import Homepage from "./pages/HomePage/HomePage";
 import CartPage from "./pages/CartPage";
 import DetailsPage from "./pages/DetailsPage/DetailsPage";
+import CreateProduct from "./pages/CreateProduct/CreateProduct";
 
 const router = createBrowserRouter([
   {
@@ -13,6 +14,7 @@ const router = createBrowserRouter([
       { index: true, Component: Homepage },
       { path: "home", Component: Homepage },
       { path: "cart", Component: CartPage },
+      { path: "new", Component: CreateProduct },
       { path: ":productId", Component: DetailsPage },
       //   {
       //     path: "auth",

@@ -17,6 +17,9 @@ export default function ENavbar() {
             <Nav.Link to="/cart" as={NavLink}>
               Cart
             </Nav.Link>
+            <Nav.Link to="/new" as={NavLink}>
+              Add a Product
+            </Nav.Link>
             {/* <div>🛒: {cartItems.lenght}</div> */}
             {/* <NavDropdown title="Dropdown" id="basic-nav-dropdown">
               <NavDropdown.Item href="#action/3.1">Action</NavDropdown.Item>

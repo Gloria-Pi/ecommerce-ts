@@ -11,7 +11,6 @@ export type ProductsContextType = {
     id,
     title,
     price,
-    rating,
     description,
     category,
     image,

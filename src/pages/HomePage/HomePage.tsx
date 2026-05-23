@@ -33,7 +33,6 @@ export default function Homepage() {
                 category={p.category}
                 buttonDetails="Dettagli"
                 buttonCart="Aggiungi"
-                // handleClickDetails={() => navigate(`/${p.id}`)}
                 handleClickDetails={() => navigate(`/${p.id}`)}
                 handleClickCart={() => console.log("Click carrello")}
               />

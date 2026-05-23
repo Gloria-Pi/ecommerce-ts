@@ -46,25 +46,23 @@ export default function ProductsProvider({ children }: ProductsProviderProps) {
     id,
     title,
     price,
-    rating,
     description,
     category,
     image,
   }: ProductType) {
     try {
-      const response = await fetch("https://example.org/post", {
+      const response = await fetch("https://fakestoreapi.com/products", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          id: { id },
-          title: { title },
-          price: { price },
-          rating: { rating },
-          description: { description },
-          category: { category },
-          image: { image },
+          id,
+          title,
+          price,
+          description,
+          category,
+          image,
         }),
 
         // …
