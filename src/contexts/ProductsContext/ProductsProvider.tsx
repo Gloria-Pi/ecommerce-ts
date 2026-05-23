@@ -10,6 +10,10 @@ export default function ProductsProvider({ children }: ProductsProviderProps) {
   const [isLoading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [productDetails, setProductDetails] = useState<ProductType | undefined>(
+    undefined,
+  );
+
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -84,9 +88,41 @@ export default function ProductsProvider({ children }: ProductsProviderProps) {
     }
   }
 
+  const fetchProductDetails = async (productId: string) => {
+    try {
+      const response = await fetch(
+        `https://fakestoreapi.com/products/${productId}`,
+      );
+
+      if (!response.ok) {
+        throw new Error(`Response not okay! ${response.status}`);
+      }
+
+      const json: ProductType = await response.json();
+
+      setProductDetails(json);
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        console.error(error);
+        setError(error.message);
+      } else {
+        setError("Unknown error");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <ProductsContext.Provider
-      value={{ products, isLoading, error, createNewProduct }}
+      value={{
+        products,
+        isLoading,
+        error,
+        createNewProduct,
+        fetchProductDetails,
+        productDetails,
+      }}
     >
       {children}
     </ProductsContext.Provider>

@@ -3,8 +3,10 @@ import type { ProductType } from "../../utils/constants";
 
 export type ProductsContextType = {
   products: ProductType[];
+  productDetails: ProductType | undefined;
   isLoading: boolean;
   error: string | null;
+  fetchProductDetails: (productId: string) => Promise<void>;
   createNewProduct: ({
     id,
     title,

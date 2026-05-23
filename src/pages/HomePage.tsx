@@ -1,6 +1,5 @@
-// Mostra:
-
-import ECard from "../components/Card/Card";
+import { useNavigate } from "react-router";
+import ECard from "../components/Card/ECard";
 import useProductsContext from "../hooks/useProductsContext";
 
 // loading iniziale
@@ -9,7 +8,11 @@ import useProductsContext from "../hooks/useProductsContext";
 
 export default function Homepage() {
   const { products } = useProductsContext();
+  const navigate = useNavigate();
 
+  function handleNavigation(id: number) {
+    navigate(`/${id}`);
+  }
   return (
     <>
       <section>
@@ -25,7 +28,8 @@ export default function Homepage() {
               category={p.category}
               buttonDetails="Dettagli"
               buttonCart="Aggiungi al carrello"
-              handleClickDetails={() => console.log("Click dettagli")}
+              // handleClickDetails={() => navigate(`/${p.id}`)}
+              handleClickDetails={() => handleNavigation(p.id)}
               handleClickCart={() => console.log("Click carrello")}
             />
           ))}

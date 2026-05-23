@@ -2,6 +2,8 @@ import { createBrowserRouter } from "react-router";
 import App from "./App";
 import ErrorPage from "./pages/ErrorPage/ErrorPage";
 import Homepage from "./pages/HomePage";
+import CartPage from "./pages/CartPage";
+import DetailsPage from "./pages/DetailsPage/DetailsPage";
 
 const router = createBrowserRouter([
   {
@@ -10,6 +12,8 @@ const router = createBrowserRouter([
     children: [
       { index: true, Component: Homepage },
       { path: "home", Component: Homepage },
+      { path: "cart", Component: CartPage },
+      { path: ":productId", Component: DetailsPage },
       //   {
       //     path: "auth",
       //     Component: AuthLayout,
