@@ -1,6 +1,6 @@
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
-
+import "./ECard.css";
 interface ECardProps {
   src: string;
   title: string;
@@ -25,19 +25,29 @@ export default function ECard({
   handleClickCart,
 }: ECardProps) {
   return (
-    <Card style={{ width: "18rem" }}>
-      <Card.Img variant="top" src={src} />
-      <Card.Body>
-        <Card.Title>{title}</Card.Title>
-        <Card.Text>{description}</Card.Text>
-        <Card.Text>{category}</Card.Text>
-        <Card.Text>{price}</Card.Text>
-        <Button variant="info" onClick={handleClickDetails}>
-          {buttonDetails}
-        </Button>
-        <Button variant="primary" onClick={handleClickCart}>
-          {buttonCart}
-        </Button>
+    <Card
+      className="ECard"
+      style={{ width: "22rem" }}
+      bg="light"
+      text="dark"
+      border="dark"
+    >
+      <Card.Img className="ECard__img" variant="top" src={src} />
+      <Card.Body className="ECard__content">
+        <div className="ECard__text">
+          <Card.Title>{title}</Card.Title>
+          <Card.Text className="line-clamp">{description}</Card.Text>
+          <Card.Text>{category}</Card.Text>
+          <Card.Text>{price}</Card.Text>
+        </div>
+        <div className="ECard__buttons">
+          <Button variant="info" onClick={handleClickDetails}>
+            {buttonDetails}
+          </Button>
+          <Button variant="primary" onClick={handleClickCart}>
+            {buttonCart}
+          </Button>
+        </div>
       </Card.Body>
     </Card>
   );

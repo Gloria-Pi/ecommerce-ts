@@ -1,5 +1,5 @@
 // import type { ProductType } from "../../utils/constants";
-import { Link, useNavigate, useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import useProductsContext from "../../hooks/useProductsContext";
 import { useEffect } from "react";
 import { Button } from "react-bootstrap";

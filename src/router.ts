@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import App from "./App";
 import ErrorPage from "./pages/ErrorPage/ErrorPage";
-import Homepage from "./pages/HomePage";
+import Homepage from "./pages/HomePage/HomePage";
 import CartPage from "./pages/CartPage";
 import DetailsPage from "./pages/DetailsPage/DetailsPage";
 
