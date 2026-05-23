@@ -5,7 +5,7 @@ interface ECardProps {
   src: string;
   title: string;
   description: string;
-  price: string;
+  price: number;
   category: string;
   buttonDetails: string;
   buttonCart: string;

@@ -19,7 +19,9 @@ export default function ProductsProvider({ children }: ProductsProviderProps) {
           throw new Error(`Response not okay! ${response.status}`);
         }
 
-        const json = await response.json();
+        const json: ProductType[] = await response.json();
+        console.log(json);
+
         setProducts(json);
       } catch (error: unknown) {
         if (error instanceof Error) {
@@ -36,8 +38,56 @@ export default function ProductsProvider({ children }: ProductsProviderProps) {
     fetchProducts();
   }, []);
 
+  async function createNewProduct({
+    id,
+    title,
+    price,
+    rating,
+    description,
+    category,
+    image,
+  }: ProductType) {
+    try {
+      const response = await fetch("https://example.org/post", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          id: { id },
+          title: { title },
+          price: { price },
+          rating: { rating },
+          description: { description },
+          category: { category },
+          image: { image },
+        }),
+
+        // …
+      });
+
+      if (!response.ok) {
+        throw new Error(`Response not okay! ${response.status}`);
+      }
+
+      const json = await response.json();
+      setProducts(json);
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        console.error(error);
+        setError(error.message);
+      } else {
+        setError("Unknown error");
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
-    <ProductsContext.Provider value={{ products, isLoading, error }}>
+    <ProductsContext.Provider
+      value={{ products, isLoading, error, createNewProduct }}
+    >
       {children}
     </ProductsContext.Provider>
   );
