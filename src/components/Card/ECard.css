@@ -1,6 +1,7 @@
 .ECard {
   display: flex;
   flex-direction: column;
+  padding: 20px 14px;
   min-width: 300px;
   height: 500px;
   text-align: left;
@@ -9,6 +10,14 @@
     max-height: 200px;
     width: 100%;
     object-fit: contain;
+  }
+
+  .ECard__badges {
+    display: flex;
+    justify-content: left;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
   }
 
   .ECard__content {
